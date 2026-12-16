@@ -1,6 +1,6 @@
 
 // =============================
-// ANNEE AUTOMATIQUE
+// ANNÉE AUTOMATIQUE
 // =============================
 
 const yearElement = document.getElementById("year");
@@ -22,6 +22,7 @@ if (contactForm) {
 
         event.preventDefault();
 
+        // Récupération des champs
         const name = document.getElementById("name").value.trim();
         const email = document.getElementById("email").value.trim();
         const phone = document.getElementById("phone").value.trim();
@@ -30,15 +31,23 @@ if (contactForm) {
 
         const formMessage = document.getElementById("form-message");
 
+        // Vérification des champs obligatoires
         if (!name || !email || !subject || !message) {
-            formMessage.textContent = "Merci de remplir tous les champs obligatoires.";
+
+            formMessage.textContent =
+                "Merci de remplir tous les champs obligatoires.";
+
+            formMessage.style.color = "red";
+
             return;
         }
 
+        // Préparation de l'objet du mail
         const emailSubject = encodeURIComponent(
             "Demande de contact - " + subject
         );
 
+        // Préparation du contenu du mail
         const emailBody = encodeURIComponent(
             "Bonjour Professeur Madi,\n\n" +
             "Nom : " + name + "\n" +
@@ -48,14 +57,19 @@ if (contactForm) {
             "Message :\n" + message
         );
 
+        // Création du lien mailto
         const mailtoLink =
             "mailto:Madi8090@hotmail.fr" +
             "?subject=" + emailSubject +
             "&body=" + emailBody;
 
+        // Message affiché à l'utilisateur
         formMessage.textContent =
             "Votre logiciel de messagerie va s'ouvrir pour envoyer votre demande.";
 
+        formMessage.style.color = "green";
+
+        // Ouverture de la messagerie
         window.location.href = mailtoLink;
 
     });
