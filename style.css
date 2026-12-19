@@ -534,3 +534,59 @@ body {
     }
 
 }
+
+/* =========================================
+   PHOTOS ET OVERLAY - PROFESSEUR MADI
+========================================= */
+
+.photo-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+}
+
+/* Overlay sombre */
+.photo-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.60);
+    z-index: -1;
+    transition: background 0.3s ease;
+}
+
+/* Effet au survol */
+.photo-card:hover::before {
+    background: rgba(0, 0, 0, 0.40);
+}
+
+/* Image du bloc 02 */
+.photo-02 {
+    background-image: url("images/Ta-photo-1.jpg");
+}
+
+/* Image du bloc 04 */
+.photo-04 {
+    background-image: url("images/Ta-photo-2.jpg");
+}
+
+/* Image du bloc 06 */
+.photo-06 {
+    background-image: url("images/Ta-photo-3.jpg");
+}
+
+/* Contenu des cartes */
+.photo-card .service-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.photo-card h3,
+.photo-card p,
+.photo-card .service-number {
+    color: #fff;
+}
